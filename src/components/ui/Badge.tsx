@@ -14,7 +14,7 @@ export default function Badge({ count }: BadgeProps) {
 
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${color}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold transition-transform hover:scale-110 ${color}`}
     >
       {count} {count === 1 ? "report" : "reports"}
     </span>

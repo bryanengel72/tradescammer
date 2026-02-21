@@ -17,8 +17,8 @@ export default function Header() {
   return (
     <header className="bg-primary text-white">
       <div className="container-narrow flex items-center justify-between py-4">
-        <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-wide">
-          <Shield size={24} />
+        <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-wide transition-opacity hover:opacity-80">
+          <Shield size={24} className="transition-transform hover:rotate-12" />
           TRADESCAM
         </Link>
         <nav className="hidden md:flex gap-8">
@@ -26,27 +26,31 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm uppercase tracking-wider text-white/80 hover:text-white transition-colors"
+              className="text-sm uppercase tracking-wider text-white/80 transition-all hover:text-white hover:-translate-y-px"
             >
               {link.label}
             </Link>
           ))}
         </nav>
         <button
-          className="md:hidden cursor-pointer"
+          className="md:hidden cursor-pointer transition-transform hover:scale-110"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
         >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileMenuOpen
+            ? <X size={24} className="animate-scale-in" />
+            : <Menu size={24} className="animate-scale-in" />
+          }
         </button>
       </div>
       {mobileMenuOpen && (
-        <nav className="md:hidden border-t border-white/20 px-4 pb-4">
-          {navLinks.map((link) => (
+        <nav className="md:hidden border-t border-white/20 px-4 pb-4 animate-fade-in-down">
+          {navLinks.map((link, index) => (
             <Link
               key={link.href}
               href={link.href}
-              className="block py-3 text-sm uppercase tracking-wider text-white/80 hover:text-white"
+              className="block py-3 text-sm uppercase tracking-wider text-white/80 hover:text-white hover:pl-2 transition-all animate-fade-in-up"
+              style={{ animationDelay: `${index * 60}ms` }}
               onClick={() => setMobileMenuOpen(false)}
             >
               {link.label}
